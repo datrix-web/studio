@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>داتريكس — استوديو الذكاء الاصطناعي</title>
+<meta name="description" content="استوديو داتريكس: فيديو وصور وكتابة وصوت بالذكاء الاصطناعي، عربي بالكامل.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#08090c; --panel:#111318; --panel2:#171a21; --line:#242833;
+  --txt:#eef1f6; --muted:#8d95a6; --accent:#ff5a1f; --accent2:#ffb020; --ok:#26c281; --err:#ff4d4d;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:radial-gradient(1200px 600px at 80% -10%,rgba(255,90,31,.16),transparent 60%),
+             radial-gradient(900px 500px at 0% 100%,rgba(255,176,32,.08),transparent 60%),var(--bg);
+  color:var(--txt);font-family:'Tajawal',system-ui,-apple-system,'Segoe UI',sans-serif;
+  min-height:100vh;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 80px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:10px 0 22px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{
+  width:42px;height:42px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:22px;
+  background:linear-gradient(140deg,var(--accent),var(--accent2));color:#0a0a0a;
+  box-shadow:0 8px 24px rgba(255,90,31,.28);
+}
+.brand b{font-size:21px;letter-spacing:.5px}
+.brand span{display:block;font-size:12px;color:var(--muted);margin-top:-2px}
+.lang{border:1px solid var(--line);background:var(--panel);color:var(--txt);border-radius:999px;padding:8px 14px;font-family:inherit;font-size:13px;cursor:pointer}
+.lang:hover{border-color:#3a4152}
+h1{font-size:30px;line-height:1.25;margin:6px 0 8px;font-weight:900}
+.sub{color:var(--muted);font-size:15px;margin:0 0 22px;max-width:620px;line-height:1.7}
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:4px;background:var(--panel);border:1px solid var(--line);border-radius:999px;margin-bottom:22px}
+.tabs button{
+  flex:1;min-width:104px;border:0;background:transparent;color:var(--muted);font-family:inherit;font-size:15px;font-weight:700;
+  padding:11px 10px;border-radius:999px;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap;
+}
+.tabs button.on{background:linear-gradient(140deg,var(--accent),var(--accent2));color:#0a0a0a}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px}
+.panel+.panel{margin-top:16px}
+label.f{display:block;font-size:13px;color:var(--muted);margin:0 0 8px}
+textarea,input[type=text],select{
+  width:100%;background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:12px;
+  padding:13px 14px;font-family:inherit;font-size:15px;line-height:1.6;resize:vertical;
+}
+textarea:focus,input:focus,select:focus{outline:0;border-color:var(--accent)}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1;min-width:150px}
+.btn{
+  border:0;border-radius:12px;padding:14px 22px;font-family:inherit;font-size:16px;font-weight:800;cursor:pointer;
+  background:linear-gradient(140deg,var(--accent),var(--accent2));color:#0a0a0a;
+}
+.btn:disabled{opacity:.5;cursor:progress}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--txt);font-weight:700}
+.btn.small{padding:9px 14px;font-size:13px}
+.log{margin-top:16px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:8px}
+.log div{display:flex;gap:9px;align-items:flex-start}
+.dot{width:8px;height:8px;border-radius:50%;background:#3a4152;margin-top:7px;flex:none}
+.dot.run{background:var(--accent2);animation:p 1s infinite}
+.dot.ok{background:var(--ok)}
+.dot.err{background:var(--err)}
+@keyframes p{50%{opacity:.3}}
+.scene{display:flex;gap:12px;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px;margin-top:10px}
+.scene .n{width:28px;height:28px;border-radius:8px;background:#22262f;display:grid;place-items:center;font-size:13px;font-weight:800;flex:none;color:var(--accent2)}
+.scene .t{font-size:14px;line-height:1.6;color:var(--txt)}
+.scene .cap{font-size:12px;color:var(--muted);margin-top:4px}
+video{width:100%;border-radius:14px;background:#000;display:block}
+.stage{margin-top:18px}
+.eng{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:5px 11px;margin-top:10px}
+.eng b{color:var(--accent2);font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;margin-top:14px}
+.card{background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:12px}
+.card img{width:100%;border-radius:10px;display:block}
+.hint{font-size:13px;color:var(--muted);line-height:1.7;margin-top:12px}
+.out{white-space:pre-wrap;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:15px;line-height:1.9;margin-top:14px;min-height:80px}
+.tabpane{display:none}
+.tabpane.on{display:block}
+.badge{font-size:11px;color:#0a0a0a;background:var(--accent2);border-radius:6px;padding:2px 7px;font-weight:800}
+footer{margin-top:34px;text-align:center;color:var(--muted);font-size:12px;line-height:1.8}
+.spin{width:16px;height:16px;border:2px solid #3a4152;border-top-color:var(--accent2);border-radius:50%;display:inline-block;animation:s .8s linear infinite;vertical-align:-3px}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(max-width:640px){h1{font-size:24px}.wrap{padding:16px 14px 70px}.panel{padding:16px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="/">
+      <div class="mark">D</div>
+      <div><b>داتريكس</b><span>استوديو الذكاء الاصطناعي</span></div>
+    </a>
+    <button class="lang" id="langBtn">English</button>
+  </header>
+
+  <h1 id="h1">اكتب فكرتك، واطلع فيديو كامل</h1>
+  <p class="sub" id="sub">المشاهد تتكتب لوحدها، والصور والفيديو والصوت كله من هنا. كل حاجة مجانية، ومحتاج تسجيل دخول ولا كارت.</p>
+
+  <nav class="tabs">
+    <button class="on" data-tab="video">🎬 فيديو</button>
+    <button data-tab="image">🖼️ صور</button>
+    <button data-tab="write">✍️ كتابة</button>
+    <button data-tab="voice">🔊 صوت</button>
+  </nav>
+
+  <!-- VIDEO -->
+  <section class="tabpane on" id="pane-video">
+    <div class="panel">
+      <label class="f" id="l-brief">فكرة الفيديو</label>
+      <textarea id="brief" rows="3" placeholder="مثال: إعلان لمحل قهوة في الإسكندرية، جو دافئ، بُن محمص، ولحظة أول رشفة"></textarea>
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label class="f" id="l-scenes">عدد المشاهد</label>
+          <select id="scenes">
+            <option value="2">2</option>
+            <option value="3" selected>3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+        <div>
+          <label class="f" id="l-secs">مدة المشهد</label>
+          <select id="secs">
+            <option value="5" selected>5 ثواني</option>
+            <option value="8">8 ثواني</option>
+            <option value="10">10 ثواني</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn" id="goVideo" style="width:100%">اعمل الفيديو</button>
+        </div>
+      </div>
+      <div class="log" id="vlog"></div>
+      <div id="scenesBox"></div>
+      <div class="stage" id="stage"></div>
+      <p class="hint" id="vhint">الفيديو بيتعمل مشهد مشهد، وبعدها بيتجمع في فيديو واحد 720×1280 جاهز للريلز. لو المحرك المجاني زحم، بيحاول تاني لوحده.</p>
+    </div>
+  </section>
+
+  <!-- IMAGE -->
+  <section class="tabpane" id="pane-image">
+    <div class="panel">
+      <label class="f" id="l-iprompt">وصف الصورة</label>
+      <textarea id="iprompt" rows="3" placeholder="مثال: صورة سينمائية لمقهى عربي قديم، ضوء الصبح داخل من الشباك"></textarea>
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label class="f">المقاس</label>
+          <select id="iratio">
+            <option value="720x1280">طولية 9:16</option>
+            <option value="1024x1024">مربعة 1:1</option>
+            <option value="1280x720">عرضية 16:9</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn" id="goImage" style="width:100%">اعمل الصورة</button>
+        </div>
+      </div>
+      <div class="log" id="ilog"></div>
+      <div class="grid" id="igrid"></div>
+    </div>
+  </section>
+
+  <!-- WRITE -->
+  <section class="tabpane" id="pane-write">
+    <div class="panel">
+      <label class="f" id="l-wprompt">عايز تكتب إيه؟</label>
+      <textarea id="wprompt" rows="4" placeholder="مثال: كابشن تسويقي لمحل حلويات، نبرة مصرية، سطرين"></textarea>
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label class="f">النبرة</label>
+          <select id="wtone">
+            <option value="مصري بسيط وقريب من الناس">مصري بسيط</option>
+            <option value="احترافي ورسمي">احترافي</option>
+            <option value="حماسي تسويقي">حماسي</option>
+            <option value="short and punchy English">English punchy</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end">
+          <button class="btn" id="goWrite" style="width:100%">اكتب</button>
+        </div>
+      </div>
+      <div class="log" id="wlog"></div>
+      <div class="out" id="wout"></div>
+      <div style="margin-top:12px"><button class="btn ghost small" id="copyW" hidden>انسخ النص</button></div>
+    </div>
+  </section>
+
+  <!-- VOICE -->
+  <section class="tabpane" id="pane-voice">
+    <div class="panel">
+      <label class="f">النص</label>
+      <textarea id="vtext" rows="4" placeholder="اكتب أي كلام وعايز تسمعه بصوت"></textarea>
+      <div class="row" style="margin-top:14px">
+        <div>
+          <label class="f">الصوت</label>
+          <select id="vvoice"></select>
+        </div>
+        <div>
+          <label class="f">السرعة</label>
+          <select id="vrate">
+            <option value="0.9">هادية</option>
+            <option value="1" selected>عادية</option>
+            <option value="1.15">سريعة</option>
+          </select>
+        </div>
+        <div style="display:flex;align-items:flex-end;gap:8px">
+          <button class="btn" id="goVoice" style="width:100%">اسمع</button>
+        </div>
+      </div>
+      <div class="log" id="vclog"></div>
+      <p class="hint">الصوت بيتولد جوه المتصفح نفسه، من غير أي حساب ولا إنترنت للصوت. لو جهازك فيه صوت عربي هتلاقيه في القايمة.</p>
+    </div>
+  </section>
+
+  <footer>
+    داتريكس — استوديو الذكاء الاصطناعي<br>
+    <span id="foot">المحركات: Agnes Video · Workers AI · صوت المتصفح</span>
+  </footer>
+</div>
+
+<script>
+const API = 'https://datrix-studio.viewrsai1.workers.dev';
+const $ = (s) => document.querySelector(s);
+const sleep = (ms) => new Promise(r => setTimeout(r, ms));
+
+/* ---------- tabs ---------- */
+document.querySelectorAll('.tabs button').forEach(b => {
+  b.onclick = () => {
+    document.querySelectorAll('.tabs button').forEach(x => x.classList.toggle('on', x === b));
+    document.querySelectorAll('.tabpane').forEach(p => p.classList.toggle('on', p.id === 'pane-' + b.dataset.tab));
+  };
+});
+
+/* ---------- language toggle ---------- */
+let LANG = 'ar';
+const EN = {
+  h1: 'Type the idea, get the whole video',
+  sub: 'Scenes write themselves. Video, images and voice all from here. Free, no sign-up, no card.',
+  'l-brief': 'Video idea', 'l-scenes': 'Scenes', 'l-secs': 'Shot length',
+  'l-iprompt': 'Image prompt', 'l-wprompt': 'What do you want written?',
+  'vhint': 'Each scene is generated, then stitched into one 720×1280 reel. If a free engine is busy it retries by itself.'
+};
+document.getElementById('langBtn').onclick = () => {
+  LANG = LANG === 'ar' ? 'en' : 'ar';
+  document.documentElement.lang = LANG;
+  document.documentElement.dir = LANG === 'ar' ? 'rtl' : 'ltr';
+  document.getElementById('langBtn').textContent = LANG === 'ar' ? 'English' : 'العربية';
+  Object.entries(EN).forEach(([k, v]) => {
+    const el = document.getElementById(k);
+    if (el) el.textContent = LANG === 'ar' ? (el.dataset.ar || el.textContent) : v;
+  });
+};
+
+/* ---------- log helpers ---------- */
+function log(box, text, cls = 'run') {
+  const d = document.createElement('div');
+  d.innerHTML = `<span class="dot ${cls}"></span><span>${text}</span>`;
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
+  return d;
+}
+function setDone(el, text) { if (!el) return; el.querySelector('.dot').className = 'dot ok'; el.lastElementChild.textContent = text; }
+function setErr(el, text) { if (!el) return; el.querySelector('.dot').className = 'dot err'; el.lastElementChild.textContent = text; }
+
+/* ---------- planner ---------- */
+async function getPlan(brief, scenes) {
+  try {
+    const r = await fetch(API + '/plan', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ brief, scenes, lang: LANG })
+    });
+    if (r.ok) {
+      const d = await r.json();
+      if (d && d.scenes && d.scenes.length) return d;
+    }
+  } catch (e) {}
+  return localPlan(brief, scenes);
+}
+function localPlan(brief, n) {
+  const moves = ['slow cinematic push in', 'smooth tracking shot', 'slow orbit around the subject', 'handheld follow shot', 'slow pull back revealing the scene'];
+  const bits = brief.split(/[.،,\n]/).map(s => s.trim()).filter(Boolean);
+  const scenes = [];
+  for (let i = 0; i < n; i++) {
+    const focus = bits[i % Math.max(bits.length, 1)] || brief;
+    scenes.push({
+      video: `${focus}. ${moves[i % moves.length]}, cinematic lighting, shallow depth of field, photoreal, vertical 9:16, film grain`,
+      text: ''
+    });
+  }
+  return { title: brief.slice(0, 40), scenes, model: 'local' };
+}
+
+/* ---------- video: one clip ---------- */
+async function makeClip(scene, seconds, onWait) {
+  let lastErr = '';
+  for (let attempt = 0; attempt < 14; attempt++) {
+    const r = await fetch(API + '/video', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: scene.video, seconds, aspect_ratio: '9:16' })
+    });
+    const d = await r.json().catch(() => ({}));
+    if (d.video_id) {
+      for (let i = 0; i < 100; i++) {
+        await sleep(3000);
+        const s = await fetch(API + '/video/status?id=' + encodeURIComponent(d.video_id)).then(x => x.json()).catch(() => ({}));
+        if (onWait) onWait(s);
+        if (s.status === 'completed' && s.url) return { id: d.video_id, url: s.url, engine: 'Agnes Video 2.5 Flash' };
+        if (s.status === 'failed') { lastErr = 'generation failed'; break; }
+      }
+    } else {
+      lastErr = (d.detail && (d.detail.message || d.detail.code)) || d.error || 'busy';
+    }
+    await sleep(6000 + attempt * 1500);
+  }
+  throw new Error(lastErr || 'engine_busy');
+}
+
+/* ---------- video: stitch on canvas ---------- */
+function pickMime() {
+  const opts = ['video/mp4;codecs=avc1.42E01E', 'video/mp4', 'video/webm;codecs=vp9', 'video/webm'];
+  for (const o of opts) if (window.MediaRecorder && MediaRecorder.isTypeSupported(o)) return o;
+  return '';
+}
+function loadVideo(src) {
+  return new Promise((res, rej) => {
+    const v = document.createElement('video');
+    v.src = src; v.muted = true; v.playsInline = true; v.crossOrigin = 'anonymous';
+    v.onloadeddata = () => res(v);
+    v.onerror = () => rej(new Error('clip load failed'));
+  });
+}
+async function stitch(clips, captions, title) {
+  const W = 720, H = 1280;
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const ctx = cv.getContext('2d');
+  const stream = cv.captureStream(30);
+  const mime = pickMime();
+  const rec = new MediaRecorder(stream, mime ? { mimeType: mime, videoBitsPerSecond: 7000000 } : undefined);
+  const chunks = [];
+  rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+  const stopped = new Promise(r => { rec.onstop = r; });
+  rec.start(500);
+
+  const drawCover = (v) => {
+    const vw = v.videoWidth || 720, vh = v.videoHeight || 1280;
+    const s = Math.max(W / vw, H / vh);
+    const dw = vw * s, dh = vh * s;
+    ctx.drawImage(v, (W - dw) / 2, (H - dh) / 2, dw, dh);
+  };
+  const caption = (txt) => {
+    if (!txt) return;
+    ctx.font = '700 42px Tajawal, system-ui, sans-serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.direction = LANG === 'ar' ? 'rtl' : 'ltr';
+    const words = txt.split(' ');
+    const lines = []; let line = '';
+    for (const w of words) {
+      const t = line ? line + ' ' + w : w;
+      if (ctx.measureText(t).width > W - 120) { if (line) lines.push(line); line = w; } else line = t;
+    }
+    if (line) lines.push(line);
+    const lh = 58, blockH = lines.length * lh + 34;
+    const y0 = H - 190 - blockH;
+    ctx.fillStyle = 'rgba(0,0,0,.55)';
+    ctx.beginPath();
+    if (ctx.roundRect) ctx.roundRect(48, y0, W - 96, blockH, 18); else ctx.rect(48, y0, W - 96, blockH);
+    ctx.fill();
+    ctx.fillStyle = '#fff';
+    lines.forEach((l, i) => ctx.fillText(l, W / 2, y0 + 30 + lh * i + lh / 2));
+  };
+
+  for (let i = 0; i < clips.length; i++) {
+    const v = await loadVideo(clips[i]);
+    await v.play().catch(() => {});
+    const started = performance.now();
+    await new Promise((resolve) => {
+      const tick = () => {
+        if (v.ended || v.paused) return resolve();
+        const t = (performance.now() - started) / 1000;
+        drawCover(v);
+        caption(captions[i]);
+        if (t < 0.4) { ctx.fillStyle = `rgba(0,0,0,${1 - t / 0.4})`; ctx.fillRect(0, 0, W, H); }
+        requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    });
+    v.removeAttribute('src'); v.load();
+  }
+
+  // end card
+  await new Promise((resolve) => {
+    const t0 = performance.now();
+    const tick = () => {
+      const t = (performance.now() - t0) / 1000;
+      const g = ctx.createLinearGradient(0, 0, W, H);
+      g.addColorStop(0, '#0a0b0d'); g.addColorStop(1, '#1a1005');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.globalAlpha = Math.min(1, t / 0.5);
+      ctx.fillStyle = '#ff5a1f'; ctx.beginPath();
+      if (ctx.roundRect) ctx.roundRect(W / 2 - 60, H / 2 - 150, 120, 120, 30); else ctx.rect(W / 2 - 60, H / 2 - 150, 120, 120);
+      ctx.fill();
+      ctx.fillStyle = '#0a0a0a'; ctx.font = '900 64px Tajawal, system-ui'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText('D', W / 2, H / 2 - 88);
+      ctx.fillStyle = '#fff'; ctx.font = '900 52px Tajawal, system-ui';
+      ctx.fillText(LANG === 'ar' ? 'داتريكس' : 'DATRIX', W / 2, H / 2 + 60);
+      ctx.fillStyle = '#8d95a6'; ctx.font = '500 26px Tajawal, system-ui';
+      ctx.fillText(title || '', W / 2, H / 2 + 120);
+      ctx.globalAlpha = 1;
+      if (t < 1.6) requestAnimationFrame(tick); else resolve();
+    };
+    requestAnimationFrame(tick);
+  });
+
+  rec.stop();
+  await stopped;
+  return { blob: new Blob(chunks, { type: mime || 'video/webm' }), mime };
+}
+
+/* ---------- video tab ---------- */
+$('#goVideo').onclick = async () => {
+  const brief = $('#brief').value.trim();
+  const box = $('#vlog'), stage = $('#stage'), scenesBox = $('#scenesBox');
+  if (!brief) { $('#brief').focus(); return; }
+  const n = +$('#scenes').value, secs = +$('#secs').value;
+  $('#goVideo').disabled = true;
+  box.innerHTML = ''; stage.innerHTML = ''; scenesBox.innerHTML = '';
+  try {
+    const l1 = log(box, 'بكتب المشاهد…');
+    const plan = await getPlan(brief, n);
+    setDone(l1, `اتكتب ${plan.scenes.length} مشاهد` + (plan.model === 'local' ? ' (مخطط محلي)' : ''));
+    plan.scenes.forEach((s, i) => {
+      const d = document.createElement('div');
+      d.className = 'scene';
+      d.innerHTML = `<div class="n">${i + 1}</div><div><div class="t">${s.video}</div>${s.text ? `<div class="cap">${s.text}</div>` : ''}</div>`;
+      scenesBox.appendChild(d);
+    });
+
+    const urls = [];
+    for (let i = 0; i < plan.scenes.length; i++) {
+      const l = log(box, `بعمل المشهد ${i + 1} من ${plan.scenes.length}…`);
+      const clip = await makeClip(plan.scenes[i], secs, (s) => {
+        if (s && s.progress) l.lastElementChild.textContent = `المشهد ${i + 1}: ${s.progress}%`;
+      });
+      urls.push(API + '/video/file?id=' + encodeURIComponent(clip.id));
+      setDone(l, `المشهد ${i + 1} جاهز — ${clip.engine}`);
+    }
+
+    const l2 = log(box, 'بجمع المشاهد في فيديو واحد…');
+    const { blob, mime } = await stitch(urls, plan.scenes.map(s => s.text || ''), plan.title || brief.slice(0, 30));
+    const url = URL.createObjectURL(blob);
+    const ext = mime.includes('mp4') ? 'mp4' : 'webm';
+    setDone(l2, `الفيديو جاهز (${(blob.size / 1048576).toFixed(1)} ميجا)`);
+
+    stage.innerHTML = `
+      <video src="${url}" controls playsinline></video>
+      <div class="eng">المحرك: <b>Agnes Video 2.5 Flash</b></div>
+      <div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap">
+        <a class="btn small" href="${url}" download="datrix-${Date.now()}.${ext}">نزّل الفيديو</a>
+      </div>
+      <p class="hint">${ext === 'mp4' ? 'MP4 جاهز للنشر.' : 'متصفحك سجّل بصيغة WebM؛ هيفتح عادي على أي متصفح.'}</p>`;
+  } catch (e) {
+    log(box, 'المحرك المجاني زحم دلوقتي: ' + e.message + ' — جرّب تاني بعد شوية.', 'err');
+  } finally {
+    $('#goVideo').disabled = false;
+  }
+};
+
+/* ---------- image tab ---------- */
+$('#goImage').onclick = async () => {
+  const p = $('#iprompt').value.trim();
+  const box = $('#ilog'), grid = $('#igrid');
+  if (!p) { $('#iprompt').focus(); return; }
+  const [w, h] = $('#iratio').value.split('x').map(Number);
+  $('#goImage').disabled = true;
+  const l = log(box, 'بعمل الصورة…');
+  try {
+    const r = await fetch(API + '/image', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: p, width: w, height: h })
+    });
+    const d = await r.json();
+    if (!d.image) throw new Error(d.detail || d.error || 'failed');
+    setDone(l, 'الصورة جاهزة');
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.innerHTML = `<img src="${d.image}" alt=""><div style="margin-top:10px;display:flex;justify-content:space-between;align-items:center"><span class="eng" style="margin:0">${d.engine === 'flux' ? 'FLUX schnell' : 'Stable Diffusion XL'}</span><a class="btn ghost small" href="${d.image}" download="datrix-image.jpg">نزّل</a></div>`;
+    grid.prepend(card);
+  } catch (e) {
+    setErr(l, 'الصورة فشلت: ' + e.message);
+  } finally {
+    $('#goImage').disabled = false;
+  }
+};
+
+/* ---------- write tab ---------- */
+$('#goWrite').onclick = async () => {
+  const p = $('#wprompt').value.trim();
+  if (!p) { $('#wprompt').focus(); return; }
+  const box = $('#wlog'), out = $('#wout');
+  $('#goWrite').disabled = true;
+  const l = log(box, 'بكتب…');
+  try {
+    const r = await fetch(API + '/write', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ prompt: p, tone: $('#wtone').value })
+    });
+    const d = await r.json();
+    if (!d.text) throw new Error(d.detail || d.error || 'failed');
+    setDone(l, 'جاهز');
+    out.textContent = d.text;
+    $('#copyW').hidden = false;
+  } catch (e) {
+    setErr(l, 'فشل: ' + e.message);
+  } finally {
+    $('#goWrite').disabled = false;
+  }
+};
+$('#copyW').onclick = () => navigator.clipboard.writeText($('#wout').textContent);
+
+/* ---------- voice tab ---------- */
+const synth = window.speechSynthesis;
+function fillVoices() {
+  const sel = $('#vvoice');
+  const vs = synth ? synth.getVoices() : [];
+  sel.innerHTML = '';
+  const ar = vs.filter(v => /^ar/i.test(v.lang));
+  const list = ar.length ? ar : vs;
+  if (!list.length) { sel.innerHTML = '<option value="">مفيش أصوات في المتصفح</option>'; return; }
+  list.forEach((v, i) => {
+    const o = document.createElement('option');
+    o.value = i; o.textContent = `${v.name} (${v.lang})`;
+    sel.appendChild(o);
+  });
+  sel.dataset.list = JSON.stringify(list.map(v => v.name));
+  window.__voices = list;
+}
+if (synth) { fillVoices(); synth.onvoiceschanged = fillVoices; }
+$('#goVoice').onclick = () => {
+  const t = $('#vtext').value.trim();
+  if (!t || !synth) return;
+  synth.cancel();
+  const u = new SpeechSynthesisUtterance(t);
+  const v = (window.__voices || [])[+$('#vvoice').value];
+  if (v) { u.voice = v; u.lang = v.lang; }
+  u.rate = +$('#vrate').value;
+  synth.speak(u);
+};
+</script>
+</body>
+</html>

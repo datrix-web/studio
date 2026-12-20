@@ -198,6 +198,14 @@ async function makeClipAgnes(scene, seconds, onWait, idx) {
   }
   throw new Error('timeout');
 }
+async function localizeWanClip(url) {
+  const response = await fetch(url, { mode: 'cors', credentials: 'omit', signal: AbortSignal.timeout(25000) });
+  if (!response.ok) throw new Error('clip_download_failed');
+  const clip = await response.blob();
+  if (!clip.size || !clip.type.startsWith('video/')) throw new Error('invalid_clip');
+  return URL.createObjectURL(clip);
+}
+
 async function makeClipHF(scene, seconds, onWait) {
   const ir = await fetch(API + '/image', {
     method: 'POST', headers: { 'content-type': 'application/json' },
@@ -233,7 +241,7 @@ async function makeClipHF(scene, seconds, onWait) {
       try { payload = JSON.parse(m[1]); } catch (e) {}
       const v = payload && payload[0];
       const vpath = v && (v.video || v.path || v);
-      if (typeof vpath === 'string') return { url: PROXY + encodeURIComponent(HF_SPACE + '/gradio_api/file=' + vpath), engine: 'Wan 2.2 (مجاني، جودة أقل)' };
+      if (typeof vpath === 'string') return { url: await localizeWanClip(HF_SPACE + '/gradio_api/file=' + vpath), engine: 'Wan 2.2 (مجاني، جودة أقل)' };
     }
   }
   throw new Error('hf_no_result');

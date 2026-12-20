@@ -87,6 +87,7 @@ const API = 'https://datrix-studio.viewrsai1.workers.dev';
 const VIDEO_API = 'https://datrix-studio.viewrsai1.workers.dev/video';
 const VIDEO_STATUS = 'https://datrix-studio.viewrsai1.workers.dev/video/status';
 const VIDEO_FILE = 'https://datrix-studio.viewrsai1.workers.dev/video/file';
+const PROXY = 'https://datrix-studio.viewrsai1.workers.dev/proxy?u=';
 const HF_SPACE = 'https://zerogpu-aoti-wan2-2-fp8da-aoti-faster.hf.space';
 const chatEl = document.getElementById('chat');
 const inputEl = document.getElementById('input');
@@ -190,7 +191,7 @@ async function makeClipAgnes(scene, seconds, onWait, idx) {
     const s = await fetch(VIDEO_STATUS + '?id=' + encodeURIComponent(d.video_id)).then(x => x.json()).catch(() => ({}));
     if (onWait) onWait(s);
     if (s.status === 'completed') {
-      const direct = s.url && /^https:\/\//.test(s.url) ? s.url : null;
+      const direct = s.url && /^https:\/\//.test(s.url) ? (PROXY + encodeURIComponent(s.url)) : null;
       return { url: direct || (VIDEO_FILE + '?id=' + encodeURIComponent(d.video_id)), engine: s.engine || engine };
     }
     if (s.status === 'failed') throw new Error('failed');
@@ -232,7 +233,7 @@ async function makeClipHF(scene, seconds, onWait) {
       try { payload = JSON.parse(m[1]); } catch (e) {}
       const v = payload && payload[0];
       const vpath = v && (v.video || v.path || v);
-      if (typeof vpath === 'string') return { url: HF_SPACE + '/gradio_api/file=' + vpath, engine: 'Wan 2.2 (مجاني، جودة أقل)' };
+      if (typeof vpath === 'string') return { url: PROXY + encodeURIComponent(HF_SPACE + '/gradio_api/file=' + vpath), engine: 'Wan 2.2 (مجاني، جودة أقل)' };
     }
   }
   throw new Error('hf_no_result');
